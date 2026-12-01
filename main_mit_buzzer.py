@@ -6,7 +6,7 @@ import neopixel
 import sh1106
 from dfplayer import DFPlayer
 from servo import Servo
-from modulino import ModulinoButtons, ModulinoKnob
+from modulino import ModulinoKnob
 
 # ==========================================
 # 1. Settings
@@ -74,7 +74,7 @@ game_state = {
 # ==========================================
 
 # I2C Interface for SH1106 OLED Display
-i2c = I2C(1, sda=Pin("A0"), scl=Pin("A1"))
+i2c = I2C(0)
 time_display = sh1106.SH1106_I2C(SCREEN_WIDTH, SCREEN_HEIGHT, i2c)
 
 # Initialize both NeoPixel LED rings as a single LED strip
@@ -91,9 +91,9 @@ pwm_outside = PWM(Pin("A2"), freq=50)
 servo_outside = Servo(pwm_outside, 1600, 8250)
 
 # Modulino Buttons and Digital Inputs with Internal Pull-up Resistors
-buttons = ModulinoButtons()
-dual_btn_on = Pin("D2", Pin.IN, Pin.PULL_UP)
-dual_btn_off = Pin("D3", Pin.IN, Pin.PULL_UP)
+# buttons = ModulinoButtons()
+# dual_btn_on = Pin("D2", Pin.IN, Pin.PULL_UP)
+# dual_btn_off = Pin("D3", Pin.IN, Pin.PULL_UP)
 
 # Rotary Encoders for Time and Target Score Settings
 time_knob = ModulinoKnob(address=0x11)
@@ -102,11 +102,15 @@ point_knob = ModulinoKnob()
 # DFPlayer Audio Module with UART Communication
 uart = UART(0, tx=Pin("TX"), rx=Pin("RX"))
 music_player = DFPlayer(uart)
-music_player.volume = 20
+music_player.volume = 50
 
 # Buzzer
 big_button = Pin(("A2"), Pin.IN, Pin.PULL_UP)
 last_button_state = 1
+
+# Start Button
+start_button = Pin("A1", Pin.IN, Pin.PULL_UP)
+last_start_button_state = 1
 
 # ==========================================
 # 4. Game Logic Functions
@@ -316,20 +320,30 @@ def evaluate_game():
 # ==========================================
 
 # Register button callbacks for system control and buzzer input
-buttons.on_button_a_release = toggle_system
+# buttons.on_button_a_release = toggle_system
 # buttons.on_button_b_press = handle_buzzer_press
 # buttons.on_button_b_release = handle_buzzer_release
 
+def check_start_button():
+    global last_start_button_state
+
+    current_state = start_button.value()
+
+    # Button wurde losgelassen
+    if current_state == 1 and last_start_button_state == 0:
+        toggle_system()
+
+    last_start_button_state = current_state
 def check_big_button():
     global last_button_state
 
     current_state = big_button.value()
 
-    # Button wurde gedrückt
+    # Buzzer has been pressed
     if current_state == 0 and last_button_state == 1:
         handle_buzzer_press()
 
-    # Button wurde losgelassen
+    # Buzzer has been released
     elif current_state == 1 and last_button_state == 0:
         handle_buzzer_release()
 
@@ -349,12 +363,12 @@ update_display()
 # Main loop for continuous input processing and game state management
 while True:
     # Poll hardware input devices and trigger registered callbacks
-    buttons.update()
     time_knob.update()
     point_knob.update()
 
     # Retrieve the current timestamp in milliseconds
     now = ticks_ms()
+    check_start_button()
     check_big_button()
     if game_state["system_active"]:
         if game_state["mode"] == "PLAYING":
