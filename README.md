@@ -1,328 +1,286 @@
-# FarbFlitz 🌈
 
-![FarbFlitz Banner](docs/images/banner.jpg)
+# FarbFlitz
 
-**Find the color. Get moving. Collect points. Unlock your surprise.**
+**An interactive owl that turns tidying up into a playful colour hunt.**
 
-FarbFlitz is an interactive, color-based activity game for children that combines physical movement, playful exploration, visual and acoustic feedback, and a customizable reward system.
+<!-- Insert project banner here -->
+<!-- ![Project Banner](docs/images/banner.jpg) -->
 
-## Table of Contents
+Physical Computing · Digital Design · OST · HS26
 
-- Concept
-- How to Play & Interactions
-- Hardware Requirements
-- Software Requirements
-- How to Build
+## Concept
 
-## 1. Concept
+Tidying up can feel like a chore, especially for children. Our interactive owl transforms this everyday task into a playful experience by combining colour recognition, time challenges and physical rewards.
 
-FarbFlitz encourages children to move, explore their surroundings, and interact with colors in a playful way.
+The owl encourages children to find and put away toys matching a randomly selected colour. Each successful round earns a point. Once enough points have been collected, a reward drawer can be unlocked.
 
-The game presents randomly selected colors through two illuminated RGB LED rings. Children are encouraged to find objects matching the displayed color within a predefined time limit and confirm their success by pressing a large arcade button.
+Parents can customise the game by adjusting the time available per colour and the number of points required to receive a reward.
 
-A visual countdown bar indicates the remaining time without requiring children to read numbers. Background music and sound effects accompany the experience.
+The project combines physical interaction, light, sound and mechanical movement within a 3D-printed owl-shaped enclosure.
 
-Parents can individually configure the available time per color and the number of points required to unlock a reward.
+<!-- ![Product Overview](docs/images/prototype-front.jpg) -->
 
-Once the child has collected enough points and finishes the game, a motorized reward drawer opens and reveals a small surprise.
+## How to Play
 
-### Design Goals
+### 1. Prepare the Game
 
-- Encourage physical activity and exploration.
-- Create a playful and engaging experience.
-- Provide intuitive, child-friendly interactions.
-- Allow parents to adjust the difficulty.
-- Combine digital technology with physical interactions.
-- Motivate children through positive feedback and rewards.
+- Place a small reward inside the reward drawer.
+- Adjust the countdown duration using the time knob.
+- Set the required number of points using the points knob.
 
-![FarbFlitz Prototype](docs/images/prototype.jpg)
+<!-- ![Configuration Knobs](docs/images/controls-back.jpg) -->
 
-*The FarbFlitz prototype.*
+### 2. Start the Game
 
-## 2. How to Play & Interactions
+Turn on the owl using the power button.
 
-### 2.1 Parent Setup
+The game then starts:
 
-Before starting the game, parents can configure two parameters using the rotary knobs.
+- A random colour appears on the LED ring.
+- The countdown begins.
+- The reward drawer is locked by the outer servo.
 
-| Setting | Range | Default |
-|---|---|---|
-| Time per color | 5–120 seconds | 30 seconds |
-| Target score | 1–50 points | 3 points |
+### 3. Find and Collect Toys
 
-The current settings are displayed on the OLED screen while the system is in standby mode.
+Find a toy matching the displayed colour and put it away before the countdown expires.
 
-Turning the knobs clockwise increases the corresponding value, while turning them counterclockwise decreases it.
+Press the large button once to confirm that a matching toy has been found. One point is awarded, a new colour is displayed and the countdown restarts.
 
-![Parent Setup](docs/images/parent-setup.jpg)
+If no matching toy is available, double-press the button to skip the current colour without receiving a point.
 
-*The parent interface with two rotary knobs and an OLED display.*
+When the countdown expires, the game automatically continues with another colour.
 
-### 2.2 Starting the Game
+<!-- ![Gameplay](docs/images/gameplay.jpg) -->
 
-Press Button A on the Modulino Buttons module to start a new game.
+### 4. Finish the Game
 
-The system automatically:
+Press and hold the large button to end the game.
 
-1. Resets the current score.
-2. Retracts and locks the reward drawer.
-3. Starts the background music.
-4. Selects a random color.
-5. Starts the countdown.
+The owl evaluates the collected points and turns off the colour indicator.
 
-### 2.3 Finding Colors
+If the required number of points has been reached, the reward drawer is unlocked and pushed open by a servo mechanism.
 
-Both LED rings display the same randomly selected color.
+Possible rewards include:
 
-The following seven colors are available:
+- Stickers
+- Sweets
+- Collectible cards
+- Reward vouchers
 
-- 🔴 Red
-- 🟡 Yellow
-- 🔵 Blue
-- 🟢 Green
-- 🟠 Orange
-- 🩷 Pink
-- 🟣 Purple
+<!-- ![Reward Drawer](docs/images/reward-drawer.jpg) -->
 
-The child searches for an object matching the displayed color and confirms the discovery by pressing the large arcade button.
+## Interactions
 
-The OLED display shows a continuously decreasing countdown bar.
+### Power Button on the backside
 
-If the time runs out, a new color is automatically selected without awarding a point.
+Turns the device on and off.
 
-![Color Interaction](docs/images/color-interaction.jpg)
+When switched on, the game starts immediately. Switching the device off stops the music and terminates operation.
 
-*The illuminated LED rings indicate the current color.*
+### Colour Indicator
 
-### 2.4 Rainbow Joker
+The LED ring displays a randomly selected colour from a predefined list:
 
-In addition to the seven standard colors, FarbFlitz features a special Rainbow Joker.
+- Red
+- Yellow
+- Blue
+- Green
+- Orange
+- Pink
+- Violet
+- Rainbow
 
-When the Rainbow Joker appears, both LED rings display multiple colors simultaneously. The joker is intended to give children the freedom to choose any color.
+In rainbow mode, multiple colours are displayed simultaneously. Any toy can be collected, regardless of its colour.
 
-The Rainbow Joker has a 1-in-7 chance of appearing when selecting a new color, provided that the previous selection was not already a Rainbow Joker.
+### Main Button
 
-![Rainbow Joker](docs/images/rainbow-joker.jpg)
-
-*The LED rings displaying the Rainbow Joker.*
-
-### 2.5 Arcade Button Interactions
-
-The large arcade button serves as the main interaction element during gameplay.
-
-Different pressing patterns trigger different actions.
+The large button on top of the owl supports three different interactions:
 
 | Interaction | Action | Points |
-|---|---|---|
-| Single press | Confirm a discovery and select the next color | +1 |
-| Double or multiple press | Skip the current color | 0 |
-| Long press (at least 1.5 seconds) | Finish the game and evaluate the score | — |
-| No interaction before timeout | Automatically select the next color | 0 |
+| --- | --- | --- |
+| Single press | Confirm a matching toy and continue | +1 |
+| Double press | Skip the current colour | +0 |
+| Long press | End the game and evaluate the score | — |
 
-Short presses are evaluated after a 300 ms waiting period to distinguish between single and multiple clicks.
+Both single and double presses trigger a new colour and restart the countdown.
 
-![Arcade Button](docs/images/arcade-button.jpg)
+### Countdown Indicator
 
-*The large arcade button used to interact with the game.*
+The countdown indicator provides visual feedback about the remaining time for the current colour.
 
-### 2.6 Reward System
+Once the time expires, the owl automatically selects another colour.
 
-When the child finishes the game by holding and releasing the arcade button, FarbFlitz compares the collected points with the configured target score.
+### Time Knob
 
-**Target achieved**
+The time knob on the backside allows parents to adjust the countdown duration for each colour.
 
-- A positive owl sound is played.
-- Both LED rings turn green.
-- The reward drawer is unlocked.
-- The drawer is pushed out automatically, revealing the reward.
+### Points Knob
 
-**Target not achieved**
+The points knob on the backside defines how many points must be collected to unlock the reward drawer.
 
-- A neutral sound is played.
-- The reward drawer remains locked.
-- The system returns to standby mode.
+### Reward Mechanism
 
-After the evaluation, the system is ready for another game.
+The reward drawer uses a servo motor:
 
-![Reward Drawer](docs/images/reward-drawer.jpg)
+The servo rotates approximately 90 degrees and pushes the drawer forward.
 
-*The motorized reward drawer containing a surprise.*
+<!-- ![Servo Mechanism](docs/images/servo-mechanism.jpg) -->
 
-## 3. Hardware Requirements
+## Requirements
 
-### Electronic Components
+### Hardware
 
 | Component | Quantity | Purpose |
-|---|---:|---|
-| MicroPython-compatible Arduino board | 1 | Main controller |
-| NeoPixel RGB LED ring (16 LEDs) | 2 | Color visualization |
-| SH1106 OLED display | 1 | Countdown and parent settings |
-| Arduino Modulino Buttons | 1 | System control |
-| Arduino Modulino Knob | 2 | Time and target score configuration |
-| Arcade push button with microswitch | 1 | Main game interaction |
-| Servo motor | 2 | Reward drawer locking and ejection |
-| DFPlayer audio module | 1 | Music and sound effects |
-| Speaker | 1 | Audio output |
-| MicroSD card | 1 | Audio file storage |
-| Connecting cables | Various | Electronic connections |
-| Suitable power supply | 1 | System power |
+| --- | ---: | --- |
+| Arduino Nano ESP32 | 1 | Controls game logic and electronic components |
+| NeoPixel LEDs ring | 2 | Visual feedback and illuminated eyes |
+| Arcade button | 1 | Main game interaction |
+| On/off button | 1 | Power control |
+| Modulino Knob | 2 | Time and points configuration |
+| Servo motor | 2 | Drawer locking and opening |
+| DFPlayer Mini | 1 | Music and sound feedback |
+| SH1106 OLED Display | 1 | Displays remaining time a a loading display or the parental section|
+| USB-C power cable and adapter | 1 | Powers the electronic components |
+| Connecting wires | As required | Electrical connections |
+| PLA filament | As required | 3D-printed enclosure |
+| LED diffuser | 2 | Softens the light emitted by the LED rings |
 
-### Mechanical Components
 
-- Main enclosure
-- LED ring mounts
-- OLED display mount
-- Arcade button mount
+### Software
+
+- Development environment compatible with the selected microcontroller
+- Required libraries for LED rings, servo motors and audio
+- Project source code located in the `src/` directory
+- I2C adress change python file for changing the I2C address of one knob
+- CAD software for enclosure design
+- Slicing software for 3D printing
+
+<!-- TODO: Add programming language, development environment and exact library dependencies. -->
+
+## How to Build
+
+### 1. 3D Print the Enclosure
+
+The enclosure consists of three main parts:
+
+- Front shell
+- Rear shell
 - Reward drawer
-- Servo mounting brackets
-- Mechanical locking and ejection mechanism
 
-![Hardware Overview](docs/images/hardware-overview.jpg)
+The owl's wings, ears and beak can be printed separately to allow different material colours and simplify assembly.
 
-*Overview of the electronic and mechanical components.*
+The front and rear shells are designed to be printed flat on their split faces, reducing the need for support material.
 
-## 4. Software Requirements
+The reward drawer is printed separately and requires sufficient clearance to move freely.
 
-FarbFlitz is programmed in MicroPython.
+#### Recommended Print Settings
+<!-- TODO: Find out with the final file if every settings are correct -->
+| Setting | Recommendation |
+| --- | --- |
+| Material | PLA or PETG |
+| Layer height | 0.2 mm |
+| Infill | 15–20% |
+| Infill pattern | Gyroid |
+| Drawer clearance | 0.4–0.5 mm per side |
+| LED diffuser thickness | Approx. 0.6 mm |
 
-### Development Environment
+<!-- ![3D Printed Components](docs/images/enclosure-parts.jpg) -->
 
-- MicroPython firmware compatible with the selected microcontroller
-- A MicroPython-compatible IDE, such as Arduino Lab for MicroPython or Thonny
-- USB connection for programming and debugging
+### 2. Install the Electronic Components
+<!-- TODO: Find out if the installation is as described. -->
+- Insert the LED rings into the circular eye recesses.
+- Place translucent diffusers in front of the LED rings.
+- Mount the arcade button on top of the enclosure.
+- Install the power switch and both potentiometers on the back.
+- Install the countdown indicator and audio component.
+- Secure the microcontroller inside the enclosure.
 
-### Python Libraries
+### 3. Assemble the Reward Mechanism
+<!-- TODO: Just the one servo needs to be updated  -->
+Mount the outer servo near the drawer opening. Its servo horn acts as a mechanical barrier that prevents the drawer from opening.
 
-| Library | Purpose |
-|---|---|
-| `machine` | GPIO, I2C, PWM and UART communication |
-| `time` | Timing and countdown management |
-| `random` | Random color selection |
-| `neopixel` | RGB LED ring control |
-| `sh1106` | OLED display control |
-| `dfplayer` | Audio playback |
-| `servo` | Servo motor control |
-| `modulino` | Button and rotary encoder interactions |
+Mount the inner servo at the back of the drawer compartment. Attach a lever that pushes the drawer forward when the servo rotates.
 
-The required external libraries must be installed or transferred to the microcontroller before running the main program.
+Before completing the assembly, make sure that:
 
-### Software Architecture
+- The drawer moves freely.
+- The outer servo locks the drawer correctly.
+- The outer servo completely clears the drawer before the inner servo moves.
+- Both servos operate without mechanical interference.
 
-The game is organized into three main states:
+<!-- ![Internal Assembly](docs/images/internal-assembly.jpg) -->
 
-| State | Description |
-|---|---|
-| `STANDBY` | Parent configuration and waiting for a new game |
-| `PLAYING` | Active gameplay, countdown and button interactions |
-| `EVALUATION` | Score evaluation and reward mechanism |
+### 4. Connect the Electronics
 
-A centralized game state stores the current score, remaining time, selected color, input events, configuration parameters and reward drawer status.
+Connect all electronic components to the microcontroller according to the wiring diagram.
 
-## 5. How to Build
+Verify the pin assignments, component voltages and power supply requirements before powering on the device.
 
-### Step 1 — Clone the Repository
+<!-- ![Wiring Diagram](docs/images/wiring-diagram.png) -->
 
-Clone this repository to your local computer.
+<!-- TODO: Add wiring diagram and pin assignments based on the final source code. -->
 
-```bash
-git clone <repository-url>
-cd FarbFlitz
+### 5. Install the Software
+
+1. Clone or download this repository.
+2. Open the source code located in the `src/` directory.
+3. Install the required libraries and development tools.
+4. Connect the microcontroller to your computer.
+5. Upload the source code to the microcontroller.
+6. Test the individual components.
+
+<!-- TODO: Add specific installation instructions for the selected microcontroller. -->
+
+### 6. Test and Calibrate
+
+Before closing the enclosure, verify the following functions:
+
+- Automatic game start
+- Random colour selection
+- Rainbow mode
+- Countdown functionality
+- Single, double and long button presses
+- Point tracking
+- Time and points configuration
+- Reward drawer logic
+- Audio playback
+- Power-off behaviour
+
+This device is a student prototype and is not a certified children's toy. It should be used under adult supervision.
+
+## Repository Structure
+<!-- TODO: Adapt the structure. -->
+```
+.
+├── README.md
+├── LICENSE
+├── src/
+│   └── Source code
+├── docs/
+│   └── images/
+└── hardware/
+    └── 3D print files
 ```
 
-### Step 2 — Prepare the Microcontroller
+- `src/` — Project source code
+- `docs/` — Documentation and images
+- `hardware/` — CAD models and 3D-print files
+- `LICENSE` — MIT License
 
-1. Install the appropriate MicroPython firmware.
-2. Connect the microcontroller to your computer via USB.
-3. Open your preferred MicroPython development environment.
-4. Install or transfer all required libraries.
+## License
 
-### Step 3 — Connect the Electronic Components
+This project is intended to be released under the MIT License.
 
-Connect the components according to the following pin configuration.
+See the [LICENSE](LICENSE) file for details.
 
-| Component | Connection | Arduino Pin |
-|---|---|---|
-| OLED display | I2C SDA | A0 |
-| OLED display | I2C SCL | A1 |
-| NeoPixel LED rings | Data input | D5 |
-| Inner servo | PWM signal | D8 |
-| Outer servo | PWM signal | A2* |
-| Arcade button | Digital input | A2* |
-| DFPlayer | UART transmit | TX |
-| DFPlayer | UART receive | RX |
-| Modulino Buttons | I2C | Modulino bus |
-| Time knob | I2C | Address `0x11` |
-| Target score knob | I2C | Default address |
+## Credits
 
-**Important:** The current source code assigns pin A2 to both the outer servo and the arcade button. One of these components must be assigned a different available pin before operating both simultaneously.
+Developed as part of the Computer Science Seminar within the Bachelor of Science in Digital Design at OST – Eastern Switzerland University of Applied Sciences.
 
-Connect the arcade button using its COM and NO terminals. The internal pull-up resistor is enabled in the software.
+### Project Team
 
-Ensure that all components receive the correct supply voltage and share a common ground where required.
+- Jana G.
+- Lorena H.
+- Ivo E.
 
-![Wiring Overview](docs/images/wiring.jpg)
-
-*Wiring and electronic connections inside FarbFlitz.*
-
-### Step 4 — Prepare the Audio Files
-
-Prepare a MicroSD card for the DFPlayer audio module.
-
-The software uses three audio tracks in folder `01`.
-
-```text
-microSD/
-└── 01/
-    ├── 001.mp3
-    ├── 002.mp3
-    └── 003.mp3
-```
-
-| Audio file | Purpose |
-|---|---|
-| `001.mp3` | Background music during gameplay |
-| `002.mp3` | Positive owl sound when the target is achieved |
-| `003.mp3` | Neutral sound when the target is not achieved |
-
-Insert the prepared MicroSD card into the DFPlayer module.
-
-### Step 5 — Assemble the Enclosure
-
-1. Mount both LED rings inside the enclosure.
-2. Install the OLED display.
-3. Mount the large arcade button.
-4. Install the rotary knobs and system control buttons.
-5. Install the speaker and electronic components.
-6. Assemble the reward drawer.
-7. Install the two servo motors for locking and ejecting the drawer.
-8. Secure all cables and mechanical components.
-
-![Assembly](docs/images/assembly.jpg)
-
-*Assembly of the FarbFlitz enclosure and reward mechanism.*
-
-### Step 6 — Upload the Software
-
-Transfer the main program and all required library files to the microcontroller.
-
-Rename `main_mit_buzzer.py` to `main.py` if the program should start automatically when the microcontroller is powered on.
-
-Restart the microcontroller to initialize the system.
-
-### Step 7 — Test and Calibrate
-
-Before playing the first game, verify that:
-
-- Both LED rings display the correct colors.
-- The OLED display shows the parent settings and countdown.
-- Both rotary knobs adjust their corresponding values.
-- The arcade button correctly detects single, double and long presses.
-- Music and sound effects are played correctly.
-- Both servo motors move to the correct positions.
-- The reward drawer locks, unlocks and opens reliably.
-
-Adjust the servo positions and hardware configuration if necessary.
-
----
-
-**FarbFlitz — A playful combination of colors, movement, technology and discovery.**
+<!-- TODO: Add team members and third-party resources. -->
