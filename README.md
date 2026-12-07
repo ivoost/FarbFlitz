@@ -2,6 +2,8 @@
 
 **An interactive owl that turns tidying up into a playful colour hunt.**
 
+![Farbflitz – Ein Aufräum-Uhu](docs/images/FarbFlitz_banner.jpg)
+
 *Physical Computing · Digital Design · OST · HS26*
 
 ## Concept
