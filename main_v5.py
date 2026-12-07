@@ -58,7 +58,6 @@ game_state = {
     "last_click_time": 0,
     # Reward drawer state
     "drawer_locked": True,
-    "drawer_ejected": False,
 }
 
 # ==========================================
@@ -73,14 +72,9 @@ time_display = sh1106.SH1106_I2C(SCREEN_WIDTH, SCREEN_HEIGHT, i2c)
 # NeoPixel rings
 p = Pin("D5", Pin.OUT)
 led_rings = neopixel.NeoPixel(p, LEDS_TOTAL)
-# NICHT VERGESSEN EIN SERVO MUSS NOCH ENTFERNT WERDEN
-# Inner drawer servo (D8)
-pwm_inside = PWM(Pin("D8"), freq=50)
-servo_inside = Servo(pwm_inside, 1600, 8250)
 
-# Outer drawer servo (A2)
-
-pwm_outside = PWM(Pin("A2"), freq=50)
+# Outer drawer servo (D8)
+pwm_outside = PWM(Pin("D8"), freq=50)
 servo_outside = Servo(pwm_outside, 1600, 8250)
 
 
@@ -91,7 +85,7 @@ point_knob = ModulinoKnob()
 # DFPlayer audio module
 uart = UART(0, tx=Pin("TX"), rx=Pin("RX"))
 music_player = DFPlayer(uart)
-music_player.volume = 50
+music_player.volume = 80
 
 # Large Head Button
 big_button = Pin(("A2"), Pin.IN, Pin.PULL_UP)
@@ -106,7 +100,7 @@ last_start_button_state = 1
 # Manage gameplay, state changes and hardware.
 # ==========================================
 
-# Move a servo, then release it to prevent jitter.
+# Move the servo, then release it to prevent jitter.
 
 
 def move_servo(servo, position):
@@ -161,8 +155,6 @@ def toggle_system():
         game_state["current_score"] = 0
         game_state["click_count"] = 0
 
-        move_servo(servo_inside, 0)
-        game_state["drawer_ejected"] = False
 
         move_servo(servo_outside, 512)
         game_state["drawer_locked"] = True
@@ -293,8 +285,6 @@ def evaluate_game():
         move_servo(servo_outside, 0)
         game_state["drawer_locked"] = False
 
-        move_servo(servo_inside, 512)
-        game_state["drawer_ejected"] = True
     else:
         # Goal not reached: play the neutral sound; keep the drawer locked.
 
