@@ -1,266 +1,100 @@
 # FarbFlitz
 
-**An interactive owl that turns tidying up into a playful colour hunt.**
+**An interactive owl that turns tidying up into a colour hunt.**
 
-![Farbflitz – Ein Aufräum-Uhu](docs/images/FarbFlitz_banner.jpg)
+![FarbFlitz project banner](docs/images/FarbFlitz_banner.jpg)
 
-*Physical Computing · Digital Design · OST · HS26*
+*Physical Computing · BSc Digital Design · OST · Autumn semester 2026*
 
 ## Concept
 
-Tidying up can feel like a chore, especially for children. Our interactive owl transforms this everyday task into a playful experience by combining colour recognition, time challenges and physical rewards.
-
-The owl encourages children to find and put away toys matching a randomly selected colour. Each successful round earns a point. Once enough points have been collected, a reward drawer can be unlocked.
-
-Parents can customise the game by adjusting the time available per colour and the number of points required to receive a reward.
-
-The project combines physical interaction, light, sound and mechanical movement within a 3D-printed owl-shaped enclosure.
+FarbFlitz gives children a colour and a time limit to find and put away a matching toy. Each confirmed toy earns one point. If the player reaches the target score, the owl unlocks a reward drawer at the end of the game. Adults can set the time per colour and the points target before play.
 
 ## How to Play
 
-### 1. Prepare the Game
+### 1. Prepare and start
 
-- Place a small reward inside the reward drawer.
-- Adjust the countdown duration using the time knob.
-- Set the required number of points using the points knob.
+Place a small reward in the drawer and close it. With the owl powered and in standby, use the two rear knobs to set the **time per colour** and **points target**. The OLED shows both settings. Press the rear start/standby button to start the game. The drawer locks, the eyes light up and the timer starts.
 
-### 2. Start the Game
+<img src="docs/images/prototype-back.jpeg" alt="Back of the owl showing its labelled controls" width="260">
 
-Turn on the owl using the power button. The game then starts:
+### 2. Find and put away a toy
 
-- A random colour appears on the LED rings.
-- The countdown begins.
-- The reward drawer is locked by the servo motor.
+Put away a toy that matches the colour of the LED eyes. The bar on the OLED shows how much time is left. When time runs out, a new colour appears. In rainbow mode, a toy of any colour counts.
 
-### 3. Find and Collect Toys
+<img src="docs/images/colour-indicator.jpeg" alt="Green LED eyes show the current colour and the bar on the display shows the remaining time" width="440">
 
-Find a toy matching the displayed colour and put it away before the countdown expires.
+### 3. Check the score and collect the reward
 
-Press the large button once to confirm that a matching toy has been found. One point is awarded, a new colour is displayed and the countdown restarts.
+Hold the large top button to end the game. If the target score has been reached, the eyes turn green and the servo releases the drawer. Otherwise, the drawer stays locked. The owl returns to standby after the result.
 
-If no matching toy is available, double-press the button to skip the current colour without receiving a point.
-
-When the countdown expires, the game automatically continues with another colour.
-
-### 4. Finish the Game
-
-Press and hold the large button to end the game. The owl evaluates the collected points and turns off the colour indicator.
-
-If the required number of points has been reached, the servo motor unlocks the reward drawer, allowing the child to open it and collect the reward.
-
-Possible rewards include:
-
-- Stickers
-- Sweets
-- Collectible cards
-- Reward vouchers
+<img src="docs/images/reward-drawer.jpeg" alt="Open reward drawer below the display, with the locking servo beside it" width="440">
 
 ## Interactions
 
-### Power Button on the Backside
-
-Turns the device on and off. When switched on, the game starts immediately.
-
-Switching the device off stops the music and ends the game.
-
-### Colour Indicator
-
-The LED rings display a randomly selected colour from a predefined list:
-
-- Red
-- Yellow
-- Blue
-- Green
-- Orange
-- Pink
-- Violet
-- Rainbow
-
-In rainbow mode, multiple colours are displayed simultaneously. Any toy can be collected, regardless of its colour.
-
-### Main Button
-
-The large button on top of the owl supports three different interactions:
-
-| Interaction | Action | Points |
-| --- | --- | --- |
-| Single press | Confirm a matching toy and continue | +1 |
-| Double press | Skip the current colour | +0 |
-| Long press | End the game and evaluate the score | — |
-
-Both single and double presses trigger a new colour and restart the countdown.
-
-### Countdown Indicator
-
-The countdown indicator provides visual feedback about the remaining time for the current colour.
-
-Once the time expires, the owl automatically selects another colour.
-
-### Time Knob
-
-The time knob on the backside allows parents to adjust the countdown duration for each colour.
-
-### Points Knob
-
-The points knob on the backside defines how many points must be collected to unlock the reward drawer.
-
-### Reward Mechanism
-
-The reward drawer uses a servo motor to control a mechanical locking mechanism.
-
-During the game, the servo horn blocks the drawer and prevents it from being opened.
-
-Once the required number of points has been reached and the game is completed, the servo rotates into its unlocked position, allowing the drawer to be opened.
-
-If the required score has not been reached, the drawer remains locked.
+| Control | Action |
+| --- | --- |
+| Top button: single press | Confirm the toy, add one point and start the next colour. |
+| Top button: double press | Skip to the next colour without adding a point. |
+| Top button: hold for at least 1.5 seconds | End the game and check the score. |
+| Rear start/standby button | Start from standby or stop an active game and return to standby. |
+| Rear knobs, in standby | Set 5–120 seconds per colour in steps of 5 seconds and a target of 1–50 points. |
 
 ## Requirements
 
 ### Hardware
 
 | Component | Quantity | Purpose |
-| --- | --- | --- |
-| Arduino Nano ESP32 | 1 | Controls game logic and electronic components |
-| NeoPixel LED ring | 2 | Visual feedback and illuminated eyes |
-| Arcade button | 1 | Main game interaction |
-| On/off button | 1 | Power control |
-| Modulino Knob | 2 | Time and points configuration |
-| Servo motor | 1 | Locks and unlocks the reward drawer |
-| DFPlayer Mini | 1 | Music and sound feedback |
-| SH1106 OLED Display | 1 | Displays remaining time and parental settings |
-| USB-C power cable and adapter | 1 | Powers the electronic components |
-| Connecting wires | As required | Electrical connections |
-| PLA filament | As required | 3D-printed enclosure |
-| LED diffuser | 2 | Softens the light emitted by the LED rings |
+| --- | ---: | --- |
+| Arduino Nano ESP32 | 1 | Runs the game and controls the components |
+| NeoPixel ring, 16 LEDs | 2 | Colour feedback through the eyes |
+| Arcade button | 1 | Confirm, skip or finish |
+| Start/standby button | 1 | Start or stop the game |
+| Arduino Modulino Knob | 2 | Time and points settings |
+| SH1106 OLED display | 1 | Settings and countdown bar |
+| Servo motor | 1 | Drawer lock |
+| DFPlayer Mini and compatible audio setup | 1 | Music and result sounds |
+| LED diffuser | 2 | Softens the light from the eyes |
+| USB-C supply, connecting wires and filament | As needed | Power, connections and enclosure |
 
 ### Software
 
-- MicroPython
-- Development environment compatible with the Arduino Nano ESP32
-- Required MicroPython libraries:
-  - `neopixel`
-  - `sh1106`
-  - `dfplayer`
-  - `servo`
-  - `modulino`
-- Project source code located in the `src/` directory
-- I2C address change script for configuring one of the Modulino Knobs
-- CAD software for enclosure design (in this case we used the Autodesk Fusion Program)
-- Slicing software for 3D printing (in this case we used the OrcaSlicer Program)
-
+- MicroPython on the Arduino Nano ESP32.
+- Drivers or modules for `neopixel`, `sh1106`, `dfplayer`, `servo` and `modulino`.
+- Autodesk Fusion and OrcaSlicer were used for the enclosure. See the [hardware files](hardware/) for the Fusion model and STL.
 
 ## How to Build
 
-### 1. 3D Print the Enclosure
+1. **Print the enclosure.** Print the front and rear shells flat on their split faces. Print the drawer separately, leaving enough clearance to slide freely. The wings, ears and beak can be printed separately for colour changes. [Enclosure parts photo](docs/images/enclousure-parts.jpeg)
+2. **Mount the components.** Fit the LED rings and diffusers into the eye recesses. Mount the arcade button on top, the rear controls on the back, and the display, audio components and microcontroller inside. [Inside the prototype](docs/images/internal-electronics.jpeg)
+3. **Fit the drawer lock.** Position the servo so its horn blocks the drawer when locked and fully clears it when released. Check both positions before closing the enclosure.
+4. **Wire the electronics.** Use the pin assignments in [`main.py`](main.py) together with the component documentation. Check supply and signal voltages before powering the board. The [wiring photo](docs/images/wiring.jpeg) shows the prototype connections for reference; it is not a circuit diagram.
+5. **Install and test.** Load the drivers and [`main.py`](main.py) onto the board. The script expects the time knob at I²C address `0x11`; the points knob uses the library's default address. Set up the audio clips, then check the settings, button actions, countdown, lights, sound and both drawer outcomes before final assembly.
 
-The enclosure consists of three main parts:
-
-- Front shell
-- Rear shell
-- Reward drawer
-
-The owl's wings, ears and beak can be printed separately to allow different material colours and simplify assembly.
-
-The front and rear shells are designed to be printed flat on their split faces, reducing the need for support material.
-
-The reward drawer is printed separately and requires sufficient clearance to move freely.
-
-#### Recommended Print Settings
+### Recommended Print Settings
 
 | Setting | Recommendation |
 | --- | --- |
 | Material | PLA or PETG |
 | Layer height | 0.2 mm |
-| Infill | 15–20% |
-| Infill pattern | Gyroid |
+| Infill | 15–20%, gyroid |
 | Drawer clearance | 0.4–0.5 mm per side |
-| LED diffuser thickness | Approx. 0.6 mm |
+| LED diffuser thickness | About 0.6 mm |
 
-### 2. Install the Electronic Components
-
-- Insert the LED rings into the circular eye recesses.
-- Place translucent diffusers in front of the LED rings.
-- Mount the arcade button on top of the enclosure.
-- Install the power switch and both Modulino Knobs on the back.
-- Install the countdown indicator and audio component.
-- Secure the microcontroller inside the enclosure.
-
-### 3. Assemble the Reward Mechanism
-
-Mount the servo motor near the drawer opening.
-
-Its servo horn acts as a mechanical barrier that prevents the drawer from opening during the game.
-
-Before completing the assembly, make sure that:
-
-- The drawer moves freely when unlocked.
-- The servo locks the drawer correctly.
-- The servo horn completely clears the drawer in the unlocked position.
-- The locking mechanism operates without mechanical interference.
-
-### 4. Connect the Electronics
-
-Connect all electronic components to the microcontroller according to the wiring diagram.
-
-Verify the pin assignments, component voltages and power supply requirements before powering on the device.
-
-### 5. Install the Software
-
-1. Clone or download this repository.
-2. Open the source code located in the `src/` directory.
-3. Install the required libraries and development tools.
-4. Connect the microcontroller to your computer.
-5. Configure the I2C addresses of the Modulino Knobs.
-6. Upload the source code to the microcontroller.
-7. Test the individual components.
-
-### 6. Test and Calibrate
-
-Before closing the enclosure, verify the following functions:
-
-- Automatic game start
-- Random colour selection
-- Rainbow mode
-- Countdown functionality
-- Single, double and long button presses
-- Point tracking
-- Time and points configuration
-- Reward drawer locking and unlocking
-- Audio playback
-- Power-off behaviour
-
-This device is a student prototype and is not a certified children's toy. It should be used under adult supervision.
+> FarbFlitz is a student prototype, not a certified toy. Use it under adult supervision.
 
 ## Repository Structure
 
-```text
-.
-├── README.md
-├── LICENSE
-├── src/
-│   └── Source code
-├── docs/
-│   └── images/
-└── hardware/
-    └── 3D print files
-```
-
-- `src/` — Project source code
-- `docs/` — Documentation and images
-- `hardware/` — CAD models and 3D-print files
-- `LICENSE` — MIT License
-
+- [`main.py`](main.py): firmware at the repository root, last updated after the copy in [`src/`](src/).
+- [`hardware/`](hardware/): Fusion model and STL.
+- [`docs/images/`](docs/images/): prototype photos and detail shots. See also the [prototype overview](docs/images/banner.jpeg), [front](docs/images/prototype-front.jpeg), [side](docs/images/prototype-side.jpeg) and [rainbow mode](docs/images/rainbow-mode.jpeg) photos.
 
 ## License
 
-This project is intended to be released under the MIT License. See the [LICENSE](LICENSE) file for details.
+[MIT License](LICENSE).
 
 ## Credits
 
-Developed as part of the Computer Science Seminar within the Bachelor of Science in Digital Design at OST – Eastern Switzerland University of Applied Sciences.
+Created for the Computer Science Seminar in the BSc Digital Design programme at OST, Eastern Switzerland University of Applied Sciences.
 
-### Project Team
-
-- Jana G.
-- Lorena H.
-- Ivo E.
+**Project team:** Jana G., Lorena H. and Ivo E.
