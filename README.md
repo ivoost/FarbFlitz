@@ -63,13 +63,31 @@ Hold the large top button to end the game. If the target score has been reached,
 - Drivers or modules for `neopixel`, `sh1106`, `dfplayer`, `servo` and `modulino`.
 - Autodesk Fusion and OrcaSlicer were used for the enclosure. See the [hardware files](hardware/) for the Fusion model and STL.
 
+### Libraries
+
+The firmware uses standard MicroPython modules and external hardware
+drivers.
+
+- `neopixel` – LED rings
+- `sh1106` – OLED display
+- `dfplayer` – audio playback
+- `servo` – drawer lock
+- `modulino` – rotary encoders
+
+External libraries can be installed using the
+[Arduino MicroPython Package Installer](https://labs.arduino.cc/en/labs/micropython-package-installer).
+
+Further information and library sources can be found in the
+[Arduino MicroPython Package Index](https://github.com/arduino/package-index-py).
+
+
 ## How to Build
 
 1. **Print the enclosure.** Print the front and rear shells flat on their split faces. Print the drawer separately, leaving enough clearance to slide freely. The wings, ears and beak can be printed separately for colour changes. [Enclosure parts photo](docs/images/enclousure-parts.jpeg)
 2. **Mount the components.** Fit the LED rings and diffusers into the eye recesses. Mount the arcade button on top, the rear controls on the back, and the display, audio components and microcontroller inside. [Inside the prototype](docs/images/internal-electronics.jpeg)
 3. **Fit the drawer lock.** Position the servo so its horn blocks the drawer when locked and fully clears it when released. Check both positions before closing the enclosure.
-4. **Wire the electronics.** Use the pin assignments in [`main.py`](main.py) together with the component documentation. Check supply and signal voltages before powering the board. The [wiring photo](docs/images/wiring.jpeg) shows the prototype connections for reference; it is not a circuit diagram.
-5. **Install and test.** Load the drivers and [`main.py`](main.py) onto the board. The script expects the time knob at I²C address `0x11`; the points knob uses the library's default address. Set up the audio clips, then check the settings, button actions, countdown, lights, sound and both drawer outcomes before final assembly.
+4. **Wire the electronics.** Use the pin assignments in [main.py](src/main.py) together with the component documentation. Check supply and signal voltages before powering the board. The [wiring photo](docs/images/wiring.jpeg) shows the prototype connections for reference; it is not a circuit diagram.
+5. **Install and test.** Load the drivers and [main.py](src/main.py) onto the board. The script expects the time knob at I²C address `0x11`; the points knob uses the library's default address. Set up the audio clips, then check the settings, button actions, countdown, lights, sound and both drawer outcomes before final assembly.
 
 ### Wiring Overview
 
@@ -98,7 +116,7 @@ the complete power supply wiring.*
 
 ## Repository Structure
 
-- [`main.py`](main.py): firmware at the repository root, last updated after the copy in [`src/`](src/).
+- [main.py](src/main.py): firmware at the repository root, last updated after the copy in [`src/`](src/).
 - [`hardware/`](hardware/): Fusion model and STL.
 - [`docs/images/`](docs/images/): prototype photos and detail shots. See also the [prototype overview](docs/images/banner.jpeg), [front](docs/images/prototype-front.jpeg), [side](docs/images/prototype-side.jpeg) and [rainbow mode](docs/images/rainbow-mode.jpeg) photos.
 
