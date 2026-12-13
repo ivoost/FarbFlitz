@@ -266,6 +266,9 @@ stateDiagram-v2
 - [hardware/](hardware/): Bill of materials and hardware documentation.
 - [`docs/images/`](docs/images/): prototype photos and detail shots. See also the [prototype overview](docs/images/banner.jpeg), [front](docs/images/prototype-front.jpeg), [side](docs/images/prototype-side.jpeg) and [rainbow mode](docs/images/rainbow-mode.jpeg) photos.
 
+## Demonstration
+[▶ Watch the demo video](docs/video/FarbFlitz.mov)
+
 ## License
 
 [MIT License](LICENSE).
