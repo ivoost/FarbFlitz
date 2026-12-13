@@ -1,6 +1,6 @@
 # Imports
 from time import sleep, ticks_ms, ticks_diff
-from random import choice, randint, random
+from random import choice, randint
 from machine import Pin, I2C, PWM, UART
 import neopixel
 import sh1106
@@ -38,7 +38,6 @@ game_state = {
     # System state
     "system_active": False,
     "mode": "STANDBY",
-    "round_ended": False,
     # Parental settings
     "time_per_color": 30,
     "target_score": 3,
@@ -47,17 +46,12 @@ game_state = {
     "remaining_time": 30.0,
     "last_timestamp": 0,
     # LED color state
-    "current_color_name": "OFF",
-    "current_color_rgb": (0, 0, 0),
-    "is_rainbow": False,
     "last_color": "",
     # Buzzer and click detection
     "buzzer_pressed": False,
     "click_count": 0,
     "press_start_time": 0,
-    "last_click_time": 0,
-    # Reward drawer state
-    "drawer_locked": True,
+    "last_click_time": 0
 }
 
 # ==========================================
@@ -75,7 +69,7 @@ led_rings = neopixel.NeoPixel(p, LEDS_TOTAL)
 
 # Outer drawer servo (D8)
 pwm_outside = PWM(Pin("D8"), freq=50)
-servo_outside = Servo(pwm_outside, 1600, 8250)
+servo = Servo(pwm_outside, 1600, 8250)
 
 
 # Rotary encoders for time and target score
@@ -100,15 +94,6 @@ last_start_button_state = 1
 # Manage gameplay, state changes and hardware.
 # ==========================================
 
-# Move the servo, then release it to prevent jitter.
-
-
-def move_servo(servo, position):
-    servo.goto(position)
-    sleep(1)
-    servo.free()
-
-
 # Choose the next color or rainbow, reset the timer and update the LEDs.
 
 
@@ -119,8 +104,6 @@ def set_next_color():
     # Rainbow appears about once in seven selections, never twice in a row.
 
     if randint(1, 7) == 1 and game_state["last_color"] != "RAINBOW":
-        game_state["is_rainbow"] = True
-        game_state["current_color_name"] = "RAINBOW"
         game_state["last_color"] = "RAINBOW"
 
         rainbow_colors = list(COLORS.values())
@@ -130,13 +113,10 @@ def set_next_color():
             led_rings[i + LEDS_PRO_RING] = c
     else:
 
-        game_state["is_rainbow"] = False
         available = [c for c in COLORS.keys() if c != game_state["last_color"]]
         chosen_name = choice(available)
         chosen_rgb = COLORS[chosen_name]
 
-        game_state["current_color_name"] = chosen_name
-        game_state["current_color_rgb"] = chosen_rgb
         game_state["last_color"] = chosen_name
 
         led_rings.fill(chosen_rgb)
@@ -145,7 +125,6 @@ def set_next_color():
 
 
 # Switch between gameplay and standby.
-# AUCH HIER ÜBERPRÜFEN WEGEN DEM ANDEREN SERVO
 def toggle_system():
     game_state["system_active"] = not game_state["system_active"]
 
@@ -156,8 +135,9 @@ def toggle_system():
         game_state["click_count"] = 0
 
 
-        move_servo(servo_outside, 512)
-        game_state["drawer_locked"] = True
+        servo.goto(512)
+        sleep(1)
+        servo.free()
 
         # Start music and choose the first color.
 
@@ -282,8 +262,10 @@ def evaluate_game():
         led_rings.fill((0, 150, 0))
         led_rings.write()
 
-        move_servo(servo_outside, 0)
-        game_state["drawer_locked"] = False
+
+        servo.goto(0)
+        sleep(1)
+        servo.free()
 
     else:
         # Goal not reached: play the neutral sound; keep the drawer locked.
@@ -356,9 +338,9 @@ while True:
     time_knob.update()
     point_knob.update()
 
-    now = ticks_ms()
     check_start_button()
     check_big_button()
+    now = ticks_ms()
     if game_state["system_active"]:
         if game_state["mode"] == "PLAYING":
             # 1. Update the countdown.
