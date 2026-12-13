@@ -71,6 +71,19 @@ Hold the large top button to end the game. If the target score has been reached,
 4. **Wire the electronics.** Use the pin assignments in [`main.py`](main.py) together with the component documentation. Check supply and signal voltages before powering the board. The [wiring photo](docs/images/wiring.jpeg) shows the prototype connections for reference; it is not a circuit diagram.
 5. **Install and test.** Load the drivers and [`main.py`](main.py) onto the board. The script expects the time knob at I²C address `0x11`; the points knob uses the library's default address. Set up the audio clips, then check the settings, button actions, countdown, lights, sound and both drawer outcomes before final assembly.
 
+### Wiring Overview
+
+The following AI-generated diagram provides an overview of how the hardware
+components are connected to the Arduino Nano ESP32. It shows the
+signal connections for the buttons, NeoPixel rings, servo, display,
+Modulino Knobs and DFPlayer Mini.
+
+![FarbFlitz Wiring Overview](docs/images/wiring-overview.png)
+
+*The diagram focuses on signal connections and does not include
+the complete power supply wiring.*
+
+
 ### Recommended Print Settings
 
 | Setting | Recommendation |
