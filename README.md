@@ -93,7 +93,7 @@ The complete bill of materials is available in
 - [MicroPython](https://micropython.org/) for Arduino Nano ESP32
 - [Visual Studio Code](https://code.visualstudio.com/)
 - [MicroPython for Arduino](https://github.com/ost-micropython-extension/micropython-for-arduino)
-- Autodesk Fusion for 3D modelling
+- Autodesk Fusion and OrcaSlicer were used for the enclosure. See the [3D model files](3d-models/) for the Fusion model and STL.
 - OrcaSlicer for 3D printing
 
 ### Libraries
@@ -178,6 +178,21 @@ the complete power supply wiring.*
 The table lists the signal assignments defined in the firmware.
 Power and ground connections must be verified on the prototype.
 
+### 3D-Printed Parts
+
+The enclosure was designed in Autodesk Fusion and prepared for
+3D printing using OrcaSlicer.
+
+The model files are available in the following formats:
+
+| File | Format | Purpose |
+|---|---|---|
+| [FarbFlitz.f3d](3d-models/source/FarbFlitz.f3d) | F3D | Editable Fusion model |
+| [FarbFlitz.stl](3d-models/stl/FarbFlitz.stl) | STL | Model for 3D printing |
+
+The enclosure consists of a front and rear shell, a reward drawer,
+wings, ears, a beak and LED diffusers.
+
 
 ### Recommended Print Settings
 
@@ -248,7 +263,8 @@ stateDiagram-v2
 
 - [src/main.py](src/main.py): Main firmware containing the hardware
   setup, game logic and interaction handling.
-- [`hardware/`](hardware/): Fusion model and STL.
+- [3d-models/](3d-models/): Editable Fusion model and printable STL file.
+- [hardware/](hardware/): Bill of materials and hardware documentation.
 - [`docs/images/`](docs/images/): prototype photos and detail shots. See also the [prototype overview](docs/images/banner.jpeg), [front](docs/images/prototype-front.jpeg), [side](docs/images/prototype-side.jpeg) and [rainbow mode](docs/images/rainbow-mode.jpeg) photos.
 
 ## License
