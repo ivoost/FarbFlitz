@@ -94,7 +94,6 @@ The complete bill of materials is available in
 - [Visual Studio Code](https://code.visualstudio.com/)
 - [MicroPython for Arduino](https://github.com/ost-micropython-extension/micropython-for-arduino)
 - Autodesk Fusion and OrcaSlicer were used for the enclosure. See the [3D model files](3d-models/) for the Fusion model and STL.
-- OrcaSlicer for 3D printing
 
 ### Libraries
 
@@ -197,7 +196,7 @@ wings, ears, a beak and LED diffusers.
 
 | Setting | Recommendation |
 | --- | --- |
-| Material | PLA or PETG |
+| Material | PLA |
 | Layer height | 0.2 mm |
 | Infill | 15–20%, gyroid |
 | Drawer clearance | 0.4–0.5 mm per side |
