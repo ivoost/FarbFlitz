@@ -8,7 +8,21 @@
 
 ## Concept
 
-FarbFlitz gives children a colour and a time limit to find and put away a matching toy. Each confirmed toy earns one point. If the player reaches the target score, the owl unlocks a reward drawer at the end of the game. Adults can set the time per colour and the points target before play.
+FarbFlitz is an interactive tidying-up game for children that uses
+colours, a countdown and small rewards to turn an everyday chore
+into a playful experience.
+
+The idea came from the challenge of motivating children to tidy up
+their toys. Instead of presenting tidying up as a task, FarbFlitz
+encourages children to complete it through play.
+
+The owl gives children a colour and a time limit to find and put
+away a matching toy. Each confirmed toy earns one point. If the
+player reaches the target score, the owl unlocks a reward drawer
+at the end of the game.
+
+Adults can adjust the time per colour and the points target
+before play.
 
 ## How to Play
 
@@ -30,16 +44,30 @@ Hold the large top button to end the game. If the target score has been reached,
 
 <img src="docs/images/reward-drawer.jpeg" alt="Open reward drawer below the display, with the locking servo beside it" width="440">
 
-## Interactions
+## Key Interactions
 
-| Control | Action |
-| --- | --- |
-| Top button: single press | Confirm the toy, add one point and start the next colour. |
-| Top button: double press | Skip to the next colour without adding a point. |
-| Top button: hold for at least 1.5 seconds | End the game and check the score. |
-| Rear start/standby button | Start from standby or stop an active game and return to standby. |
-| Rear knobs, in standby | Set 5–120 seconds per colour in steps of 5 seconds and a target of 1–50 points. |
+| User action | Component | System response |
+|---|---|---|
+| Press start button | Rear button (A1) | Start the game and lock the drawer |
+| Press top button once | Arcade button (A2) | Add one point and change colour |
+| Press top button twice | Arcade button (A2) | Skip the current colour |
+| Hold top button for at least 1.5 seconds | Arcade button (A2) | Evaluate the score and unlock the drawer if the target is reached |
+| Press rear button during play | Rear button (A1) | Stop the game and return to standby |
+| Rotate time knob in standby | Modulino Knob | Adjust time per colour (5–120 seconds) |
+| Rotate points knob in standby | Modulino Knob | Adjust the target score (1–50 points) |
 
+### Design Decisions
+
+- The large arcade button provides a simple physical interaction
+  for children.
+- Coloured LED eyes communicate which toys to look for.
+- A visual countdown bar shows the remaining time without
+  requiring children to read numbers.
+- The rear rotary knobs separate the parental settings from
+  the main game interaction.
+- The reward drawer provides a physical reward for completing
+  the game successfully.
+  
 ## Requirements
 
 ### Hardware
