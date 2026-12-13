@@ -1,0 +1,16 @@
+Quantity,Component,Model / Specification,Purpose
+1,Microcontroller,Arduino Nano ESP32,Main game controller
+1,Connector board,Nano Grove Pad,Hardware connections
+2,LED ring,NeoPixel 16 LEDs,Colour feedback through the eyes
+1,Arcade button,Red push button,Main game interaction
+1,Start/standby button,Push button,Start and stop the game
+2,Rotary encoder,Arduino Modulino Knob,Time and points settings
+1,OLED display,SH1106 128 x 128 pixels,Settings and countdown bar
+1,Servo motor,Exact model unspecified,Reward drawer locking mechanism
+1,Audio module,DFPlayer Mini,Music and result sounds
+1,Speaker,DFPlayer-compatible,Audio output
+1,MicroSD card,Capacity unspecified,Audio file storage
+2,LED diffuser,Eye diffusers,Diffusion of LED light
+1,Power supply,USB-C,Power supply for the prototype
+As needed,Connecting wires,Jumper and connector cables,Electrical connections
+As needed,3D printing filament,PLA,3D-printed enclosure
