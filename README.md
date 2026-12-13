@@ -85,6 +85,9 @@ Hold the large top button to end the game. If the target score has been reached,
 | LED diffuser | 2 | Softens the light from the eyes |
 | USB-C supply, connecting wires and filament | As needed | Power, connections and enclosure |
 
+The complete bill of materials is available in
+[BOM.csv](hardware/BOM.csv).
+
 ### Software
 
 - MicroPython on the Arduino Nano ESP32.
