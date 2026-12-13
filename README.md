@@ -161,6 +161,59 @@ Power and ground connections must be verified on the prototype.
 
 > FarbFlitz is a student prototype, not a certified toy. Use it under adult supervision.
 
+## Code Overview
+
+The firmware is written in MicroPython and runs on the Arduino Nano
+ESP32. The complete source code is available in [main.py](src/main.py).
+
+The code is divided into five sections:
+
+1. Settings – LED colours and display configuration.
+2. Game state – game mode, score, countdown and user settings.
+3. Hardware setup – initialisation of the connected components.
+4. Game logic – colour selection, scoring, timing and evaluation.
+5. Event handlers and main loop – input handling and display updates.
+
+### How it Works
+
+The main loop continuously checks the buttons and rotary encoders,
+updates the countdown and refreshes the OLED display.
+
+The game uses three states: STANDBY, PLAYING and EVALUATION.
+
+Single and double button presses are distinguished using a 300 ms
+click detection window. A long press of at least 1.5 seconds ends
+the game and triggers the score evaluation.
+
+If the target score has been reached, the servo unlocks the reward
+drawer. After the evaluation, the system returns to standby.
+
+### State Diagram
+
+The following diagram shows the three game states and the
+transitions between them.
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    [*] --> STANDBY
+    STANDBY --> PLAYING: Start button
+    PLAYING --> PLAYING: Single press / +1 point
+    PLAYING --> PLAYING: Double press / Skip colour
+    PLAYING --> PLAYING: Timer expires / New colour
+    PLAYING --> STANDBY: Rear button
+    PLAYING --> EVALUATION: Hold top button
+    EVALUATION --> STANDBY: Score checked / Result shown
+```
+### Interesting Parts
+
+- **Button interaction:** A single arcade button supports three
+  different actions through single, double and long presses.
+
+- **Rainbow mode:** The modulo operator (`%`) is used to repeat
+  the seven available colours across the 16 LEDs of each ring.
+  Both rings display the same repeating colour pattern.
+  
 ## Repository Structure
 
 - [src/main.py](src/main.py): Main firmware containing the hardware
