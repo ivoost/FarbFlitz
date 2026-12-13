@@ -116,7 +116,8 @@ the complete power supply wiring.*
 
 ## Repository Structure
 
-- [main.py](src/main.py): firmware at the repository root, last updated after the copy in [`src/`](src/).
+- [src/main.py](src/main.py): Main firmware containing the hardware
+  setup, game logic and interaction handling.
 - [`hardware/`](hardware/): Fusion model and STL.
 - [`docs/images/`](docs/images/): prototype photos and detail shots. See also the [prototype overview](docs/images/banner.jpeg), [front](docs/images/prototype-front.jpeg), [side](docs/images/prototype-side.jpeg) and [rainbow mode](docs/images/rainbow-mode.jpeg) photos.
 
