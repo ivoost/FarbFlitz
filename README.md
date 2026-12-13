@@ -129,6 +129,22 @@ Modulino Knobs and DFPlayer Mini.
 *The diagram focuses on signal connections and does not include
 the complete power supply wiring.*
 
+### Pin Assignments
+
+| Component | Board pin / interface | Notes |
+|---|---|---|
+| Start/standby button | A1 | Active LOW, internal pull-up |
+| Arcade button | A2 | Active LOW, internal pull-up |
+| NeoPixel rings | D5 | 32 LEDs in total |
+| Drawer servo | D8 | PWM, 50 Hz |
+| SH1106 OLED | I2C(0) | 128 × 128 pixels |
+| Modulino Knob (Time) | I2C | Address: 0x11 |
+| Modulino Knob (Points) | I2C | Default library address |
+| DFPlayer Mini | UART(0), TX/RX | Serial communication |
+
+The table lists the signal assignments defined in the firmware.
+Power and ground connections must be verified on the prototype.
+
 
 ### Recommended Print Settings
 
