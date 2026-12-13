@@ -90,26 +90,29 @@ The complete bill of materials is available in
 
 ### Software
 
-- MicroPython on the Arduino Nano ESP32.
-- Drivers or modules for `neopixel`, `sh1106`, `dfplayer`, `servo` and `modulino`.
-- Autodesk Fusion and OrcaSlicer were used for the enclosure. See the [hardware files](hardware/) for the Fusion model and STL.
+- [MicroPython](https://micropython.org/) for Arduino Nano ESP32
+- [Visual Studio Code](https://code.visualstudio.com/)
+- [MicroPython for Arduino](https://github.com/ost-micropython-extension/micropython-for-arduino)
+- Autodesk Fusion for 3D modelling
+- OrcaSlicer for 3D printing
 
 ### Libraries
 
-The firmware uses standard MicroPython modules and external hardware
-drivers.
-
-- `neopixel` – LED rings
-- `sh1106` – OLED display
-- `dfplayer` – audio playback
-- `servo` – drawer lock
-- `modulino` – rotary encoders
+| Module | Purpose | Source |
+|---|---|---|
+| `machine`, `time`, `random` | Hardware control, timing and colour selection | Built into MicroPython |
+| `neopixel` | LED rings | [MicroPython Documentation](https://docs.micropython.org/en/latest/library/neopixel.html) |
+| `sh1106` | OLED display | [SH1106](https://github.com/robert-hh/SH1106) |
+| `dfplayer` | Audio playback | [MicroPython DFPlayer](https://github.com/ubidefeo/micropython-dfplayer) |
+| `servo` | Drawer locking mechanism | [picoservo](https://github.com/sandbo00/picoservo) |
+| `modulino` | Rotary encoders | [Arduino Modulino](https://github.com/arduino/arduino-modulino-mpy) |
 
 External libraries can be installed using the
 [Arduino MicroPython Package Installer](https://labs.arduino.cc/en/labs/micropython-package-installer).
 
-Further information and library sources can be found in the
+Further library sources can be found in the
 [Arduino MicroPython Package Index](https://github.com/arduino/package-index-py).
+
 
 
 ## How to Build
@@ -117,8 +120,35 @@ Further information and library sources can be found in the
 1. **Print the enclosure.** Print the front and rear shells flat on their split faces. Print the drawer separately, leaving enough clearance to slide freely. The wings, ears and beak can be printed separately for colour changes. [Enclosure parts photo](docs/images/enclousure-parts.jpeg)
 2. **Mount the components.** Fit the LED rings and diffusers into the eye recesses. Mount the arcade button on top, the rear controls on the back, and the display, audio components and microcontroller inside. [Inside the prototype](docs/images/internal-electronics.jpeg)
 3. **Fit the drawer lock.** Position the servo so its horn blocks the drawer when locked and fully clears it when released. Check both positions before closing the enclosure.
-4. **Wire the electronics.** Use the pin assignments in [main.py](src/main.py) together with the component documentation. Check supply and signal voltages before powering the board. The [wiring photo](docs/images/wiring.jpeg) shows the prototype connections for reference; it is not a circuit diagram.
-5. **Install and test.** Load the drivers and [main.py](src/main.py) onto the board. The script expects the time knob at I²C address `0x11`; the points knob uses the library's default address. Set up the audio clips, then check the settings, button actions, countdown, lights, sound and both drawer outcomes before final assembly.
+4. **Wire the electronics.** Use the [FarbFlitz Wiring Overview](docs/images/wiring-overview.png), the pin assignments in [main.py](src/main.py) and the component documentation to connect the hardware. The [wiring photo](docs/images/wiring.jpeg) shows the actual prototype connections. Check supply and signal voltages before powering the board.
+
+### Uploading the Code
+
+1. Install MicroPython on the Arduino Nano ESP32 using the
+   [Arduino MicroPython installation guide](https://docs.arduino.cc/micropython/first-steps/install-guide/).
+2. Connect the board to your computer via USB-C.
+3. Open the project in Visual Studio Code with the MicroPython
+   for Arduino extension.
+4. Install the required libraries listed above.
+5. Upload [main.py](src/main.py) to the root directory of the board.
+6. Prepare the MicroSD card for the DFPlayer Mini with the
+   required audio files.
+7. Restart the board to launch the program.
+8. Test the buttons, rotary encoders, LED rings, OLED display,
+   audio playback and drawer mechanism.
+
+### Audio Setup
+
+The DFPlayer Mini uses three audio tracks stored on the MicroSD card.
+
+| Folder | Track | Purpose |
+|---|---|---|
+| 1 | 1 | Background music during gameplay |
+| 1 | 2 | Successful game result |
+| 1 | 3 | Unsuccessful game result |
+
+The audio files must follow the naming convention required by
+the DFPlayer Mini.
 
 ### Wiring Overview
 
