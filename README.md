@@ -183,15 +183,14 @@ Power and ground connections must be verified on the prototype.
 The enclosure was designed in Autodesk Fusion and prepared for
 3D printing using OrcaSlicer.
 
-The model files are available in the following formats:
-
 | File | Format | Purpose |
 |---|---|---|
-| [FarbFlitz.f3d](3d-models/source/FarbFlitz.f3d) | F3D | Editable Fusion model |
-| [FarbFlitz.stl](3d-models/stl/FarbFlitz.stl) | STL | Model for 3D printing |
+| [FarbFlitz AutoFusion.f3d](3d-models/source/FarbFlitz%20AutoFusion.f3d) | F3D | Editable Fusion model |
+| [FarbFlitz OrcaSlicer.stl](3d-models/stl/FarbFlitz%20OrcaSlicer.stl) | STL | Model for 3D printing |
 
 The enclosure consists of a front and rear shell, a reward drawer,
 wings, ears, a beak and LED diffusers.
+
 
 
 ### Recommended Print Settings
