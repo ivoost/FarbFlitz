@@ -184,7 +184,7 @@ The enclosure was designed in Autodesk Fusion and prepared for
 
 | File | Format | Purpose |
 |---|---|---|
-| [FarbFlitz AutoFusion.f3d](3d-models/source/FarbFlitz%20AutoFusion.f3d) | F3D | Editable Fusion model |
+| [FarbFlitz AutoFusion.f3d](3d-models/source/FarbFlitz_Autofusion.f3d) | F3D | Editable Fusion model |
 | [FarbFlitz OrcaSlicer.stl](3d-models/stl/FarbFlitz%20OrcaSlicer.stl) | STL | Model for 3D printing |
 
 The enclosure consists of a front and rear shell, a reward drawer,
